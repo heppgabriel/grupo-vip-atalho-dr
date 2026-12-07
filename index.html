@@ -253,7 +253,7 @@ function tick(){
   status.textContent = 'Oferta liberada. O grupo fecha quando o contador zerar.';
 }
 tick();
-if (start && Date.now() < end) {
+if (start && Date.now() >= start && Date.now() < end) {
   timer = setInterval(tick, 1000);
   const io = new IntersectionObserver(es => { bar.classList.toggle('on', !es[0].isIntersecting && Date.now() < end); });
   io.observe(document.querySelector('.hero .btn'));
